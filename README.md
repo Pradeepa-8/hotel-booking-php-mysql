@@ -1,36 +1,27 @@
-# Grandview House — PHP & MySQL (mysqli) Hotel Booking System
+Grandview House — Hotel Room Booking System (PHP & MySQL)
+Complete PHP + MySQL (mysqli) CRUD application covering Bookings and Customers modules across 4 relational tables: admins, rooms, customers, and bookings.
 
-Complete, ready-to-run PHP + MySQL assignment submission matching the 4-table design (**admins**, **rooms**, **customers**, **bookings**).
-
-## Setup Instructions (XAMPP + phpMyAdmin)
-
-1. **Copy folder to XAMPP**
-   - Extract `php-hotel-booking` into `C:\xampp\htdocs\php-hotel-booking` (Windows) or `/Applications/XAMPP/htdocs/php-hotel-booking` (macOS).
-2. **Start Apache & MySQL**
-   - Open XAMPP Control Panel and click **Start** on both **Apache** and **MySQL**.
-3. **Import database in phpMyAdmin**
-   - Open `http://localhost/phpmyadmin`.
-   - Click **Import** → select `database.sql` from this folder → click **Go**.
-   - This creates the `hotel_booking` database with `admins`, `rooms`, `customers`, and `bookings` tables plus dummy seed data.
-4. **Verify `db.php`**
-   - Default XAMPP credentials are pre-configured (`host: localhost`, `user: root`, `pass: ''`, `db: hotel_booking`). Update if your MySQL has a password.
-5. **Open the app in your browser**
-   - Room cards: `http://localhost/php-hotel-booking/index.php`
-   - Booking form: `http://localhost/php-hotel-booking/booking_form.php`
-   - Booking list: `http://localhost/php-hotel-booking/bookings_list.php`
-   - All 4 database tables: `http://localhost/php-hotel-booking/tables.php`
-
-## Checklist for Submission
-
-- [x] Database & 4 tables (`admins`, `rooms`, `customers`, `bookings`) created in phpMyAdmin
-- [x] `db.php` MySQL connection using `mysqli`
-- [x] `booking_form.php` saves bookings (and optional new customers) using **prepared statements** (`$conn->prepare()` + `bind_param()`) with date-overlap validation
-- [x] `bookings_list.php` shows saved records from MySQL (`JOIN` query) with status updates & delete via prepared statements
-- [x] Success and error messages shown after submit
-- [x] `.sql` file (`database.sql`) uses dummy data only
-
-## Screenshots to Take
-
-1. `booking_form.php` (after submitting, showing the green success message)
-2. `bookings_list.php` (showing your newly saved row from MySQL)
-3. phpMyAdmin → `hotel_booking` → `bookings` → **Browse** tab
+Features
+Room Cards (index.php) — Live rooms, rates, amenities, and property KPIs from MySQL.
+Booking Form (booking_form.php) — Saves bookings (and optional new customers) with mysqli prepared statements, overlap checks, and success/error messages.
+Booking List (bookings_list.php) — Displays saved reservations (JOIN query) with live AJAX search, sorting (dropdown + clickable column headers), MySQL pagination (LIMIT/OFFSET + per-page selector), status filter tabs, and View / Edit / Delete buttons.
+Booking Details (booking_view.php) — Full reservation view, price breakdown, and POST status updates.
+Edit Booking (booking_edit.php) — Pre-filled with current database values, validates date overlaps, recalculates totals, and saves with a prepared UPDATE.
+Delete Booking (booking_delete.php) — Confirmation page that deletes strictly via POST with a prepared DELETE.
+Customers Module (customers.php, customer_view.php, customer_form.php, customer_edit.php, customer_delete.php) — Full CRUD module with live AJAX search, sorting, pagination, booking history per guest, pre-filled edit form, and FK-safe POST delete confirmation.
+Admin Authentication & Sessions (auth.php, login.php, logout.php, setup_admin.php) — username and password_hash columns on admins, hashed via password_hash(), verified via password_verify(), session fixation protection (session_regenerate_id(true)), CSRF protection on state-changing POST forms, and require_login() protecting every app page (no real passwords stored in code or GitHub).
+Database Tables (tables.php) — Browse live rows across admins (excluding password_hash), rooms, customers, and bookings.
+Database Schema (database.sql & setup.php) — Schema and dummy data only (port 3307 configured in db.php).
+How to Run Locally (XAMPP)
+Copy the php-hotel-booking folder into your XAMPP htdocs folder.
+Start Apache and MySQL in XAMPP Control Panel.
+For a fresh database, import database.sql in phpMyAdmin (or open setup.php once). For an existing database, keep your data and go straight to step 4.
+Open setup_admin.php once in your browser — it automatically adds username & password_hash columns (if missing) and lets you create an admin password hashed with password_hash().
+Update host/port/password in db.php if your MySQL differs ($db_port = 3307).
+Open login.php to sign in and access:
+index.php (Room Cards)
+booking_form.php (Add Booking)
+bookings_list.php (Bookings List — Live Search / Sort / Pagination / View / Edit / Delete)
+customers.php (Customers Module — Live Search / Sort / Pagination / Add / View / Edit / Delete)
+logout.php (Sign out safely)
+Security note: Never push real passwords, .env files, or private database credentials to GitHub.

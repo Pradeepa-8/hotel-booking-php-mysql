@@ -1,30 +1,84 @@
-# Grandview House — Hotel Room Booking System (PHP & MySQL)
+# Grandview House — Hotel Room Booking System
 
-Complete PHP + MySQL (`mysqli`) CRUD application covering **Bookings** and **Customers** modules across 4 relational tables: `admins`, `rooms`, `customers`, and `bookings`.
+A full-stack **PHP + MySQL (`mysqli`)** hotel reservation and property management web application featuring a luxury responsive UI, live database dashboard counts, instant AJAX search, room photo uploads, session-based admin authentication, and **transactional double-booking prevention**.
+
+> **Live Demo:** https://hotel-room-booking.free.nf  
+> **Note:** Uses **dummy demo data only**. No real database credentials or passwords are included.
+
+---
 
 ## Features
-- **Room Cards (`index.php`)** — Live rooms, rates, amenities, and property KPIs from MySQL.
-- **Booking Form (`booking_form.php`)** — Saves bookings (and optional new customers) with `mysqli` prepared statements, overlap checks, and success/error messages.
-- **Booking List (`bookings_list.php`)** — Displays saved reservations (`JOIN` query) with **live AJAX search**, **sorting** (dropdown + clickable column headers), **MySQL pagination** (`LIMIT`/`OFFSET` + per-page selector), status filter tabs, and **View / Edit / Delete** buttons.
-- **Booking Details (`booking_view.php`)** — Full reservation view, price breakdown, and `POST` status updates.
-- **Edit Booking (`booking_edit.php`)** — Pre-filled with current database values, validates date overlaps, recalculates totals, and saves with a prepared `UPDATE`.
-- **Delete Booking (`booking_delete.php`)** — Confirmation page that deletes strictly via `POST` with a prepared `DELETE`.
-- **Customers Module (`customers.php`, `customer_view.php`, `customer_form.php`, `customer_edit.php`, `customer_delete.php`)** — Full CRUD module with **live AJAX search**, **sorting**, **pagination**, booking history per guest, pre-filled edit form, and FK-safe `POST` delete confirmation.
-- **Admin Authentication & Sessions (`auth.php`, `login.php`, `logout.php`, `setup_admin.php`)** — `username` and `password_hash` columns on `admins`, hashed via `password_hash()`, verified via `password_verify()`, session fixation protection (`session_regenerate_id(true)`), CSRF protection on state-changing `POST` forms, and `require_login()` protecting every app page (no real passwords stored in code or GitHub).
-- **Database Tables (`tables.php`)** — Browse live rows across `admins` (excluding `password_hash`), `rooms`, `customers`, and `bookings`.
-- **Database Schema (`database.sql` & `setup.php`)** — Schema and dummy data only (port `3307` configured in `db.php`).
+
+- **Database Dashboard Counts (`index.php`)** — Live MySQL KPI cards for Total Rooms (with available count), Total Bookings (with active stays), Total Customers, Total Admins, and Booked Revenue.
+- **Double-Booking Blocker (`check_availability.php`, `booking_form.php`, `booking_edit.php`, `booking_view.php`)** — Blocks overlapping reservations for the same room across create, edit, and status reactivation using MySQL transactions (`FOR UPDATE`), with a live warning banner and already-booked dates list.
+- **Bookings CRUD (`booking_form.php`, `bookings_list.php`, `booking_view.php`, `booking_edit.php`, `booking_delete.php`)** — Create (with optional inline new customer), view, edit with auto total recalculation, status update, and `POST` delete confirmation.
+- **Customers CRUD (`customers.php`, `customer_form.php`, `customer_view.php`, `customer_edit.php`, `customer_delete.php`)** — Full guest records management with duplicate-email blocking, lowercase email normalization, booking history, and FK-safe delete.
+- **Live Search, Sorting & Pagination (`search.php`, `bookings_list.php`, `customers.php`, `index.php`)** — Instant search without page reload (`fetch()` + auth-protected JSON endpoint), column sorting, status filter tabs, and `LIMIT`/`OFFSET` pagination.
+- **Room Photo Upload (`room_upload.php`)** — JPG/PNG upload under 2 MB with live preview, `finfo` MIME validation, `getimagesize()`, random filenames, and script-blocked `uploads/.htaccess`.
+- **Admin Auth & Security (`auth.php`, `login.php`, `logout.php`, `setup_admin.php`)** — `password_hash()` / `password_verify()`, session fixation protection, CSRF tokens on all state-changing `POST` forms, prepared statements, escaped HTML output, and `require_login()` protecting every page (`401` JSON on API endpoints).
+- **Responsive Luxury UI & Footer (`style.css`, `footer.php`)** — Deep Forest Emerald, Champagne Gold, and Travertine Ivory theme with hero photography, glass login backdrop, smooth animations, 3-column footer, and mobile-friendly 2-row header.
+- **Database Tables Viewer (`tables.php`)** — Browse live rows across `admins` (excluding `password_hash`), `rooms`, `customers`, and `bookings`.
+
+---
+
+## Tech Used
+
+- **Backend:** PHP 8+ (`mysqli` prepared statements & transactions)
+- **Database:** MySQL / MariaDB (`admins`, `rooms`, `customers`, `bookings`)
+- **Frontend:** HTML5, CSS3 (custom responsive theme & animations), Vanilla JavaScript (`fetch` API)
+- **Fonts:** Fraunces, DM Sans, IBM Plex Mono (Google Fonts)
+- **Hosting:** InfinityFree (PHP + MySQL)
+
+---
+
+## Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Dashboard & Total Counts
+![Dashboard](screenshots/dashboard.png)
+
+### Live Room Search
+![Live Search](screenshots/live-search.png)
+
+### Double-Booking Blocked
+![Double Booking Blocked](screenshots/double-booking-blocked.png)
+
+### Bookings List
+![Bookings List](screenshots/bookings-list.png)
+
+### Room Photo Upload
+![Room Photo Upload](screenshots/room-upload.png)
+
+### Mobile View
+![Mobile View](screenshots/mobile-view.png)
+
+---
 
 ## How to Run Locally (XAMPP)
-1. Copy the `php-hotel-booking` folder into your XAMPP `htdocs` folder.
-2. Start **Apache** and **MySQL** in XAMPP Control Panel.
-3. For a fresh database, import `database.sql` in phpMyAdmin (or open `setup.php` once). For an **existing** database, keep your data and go straight to step 4.
-4. Open **`setup_admin.php`** once in your browser — it automatically adds `username` & `password_hash` columns (if missing) and lets you create an admin password hashed with `password_hash()`.
-5. Update host/port/password in `db.php` if your MySQL differs (`$db_port = 3307`).
-6. Open **`login.php`** to sign in and access:
-   - `index.php` (Room Cards)
-   - `booking_form.php` (Add Booking)
-   - `bookings_list.php` (Bookings List — Live Search / Sort / Pagination / View / Edit / Delete)
-   - `customers.php` (Customers Module — Live Search / Sort / Pagination / Add / View / Edit / Delete)
-   - `logout.php` (Sign out safely)
 
-> **Security note:** Never push real passwords, `.env` files, or private database credentials to GitHub.
+1. Copy the `php-hotel-booking` folder into your XAMPP `htdocs` folder.
+2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
+3. Import **`database.sql`** in phpMyAdmin (or open `setup.php` once).
+4. Open **`setup_admin.php`** once in your browser to create your local admin login (hashed with `password_hash()`).
+5. Local defaults in `db.php` use `localhost`, user `root`, empty password, database `hotel_booking`, port `3307`. To override locally without editing `db.php`, copy `config.example.php` to **`config.local.php`**.
+6. Open **`login.php`** to sign in.
+
+---
+
+## How to Deploy on InfinityFree
+
+1. Create a free account, subdomain, and MySQL database in **MySQL Databases**.
+2. Open **phpMyAdmin**, select your database, and import **`database_infinityfree.sql`**.
+3. Open **File Manager → `htdocs/`** and upload all files and folders (`images/`, `uploads/`) from inside `php-hotel-booking/`.
+4. Rename **`config.example.php`** to **`config.local.php`** on the server and enter your hosting MySQL details (port `3306`).
+5. Open `https://your-domain/setup_admin.php` once to create an admin login, then sign in at **`login.php`**.
+
+---
+
+## Security Note
+
+- **`config.local.php`**, **`.env`**, and uploaded files in **`uploads/*`** are listed in `.gitignore`.
+- **Never** commit or share real database or admin passwords in GitHub or README.
+- This project uses dummy demo data only.
